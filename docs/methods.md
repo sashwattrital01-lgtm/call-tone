@@ -167,5 +167,5 @@ uv run --locked ruff format --check .
 uv run --locked pytest -q
 
 # Shared portfolio core audit
-uv run --locked python ../work/portfolio-integrity-1227/audit.py --core
+uv run --locked python verify_analysis.py --core
 ```

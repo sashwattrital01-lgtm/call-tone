@@ -47,10 +47,14 @@ The design is approved. The analytical branch owns the next entry.
   - 2023 calibration (`n = 161`): mean `+4.004807`, population SD `2.608040`. Zero uncovered sentences across `172,758` scored sentences.
   - Holdout 20-session excess return (`threshold = 0 SD`): Higher (`n = 115`) **-0.3230 pp**, Lower (`n = 116`) **-0.2269 pp**, High − Low **-0.0961 pp** (95% issuer bootstrap CI **-1.66 to +1.52 pp**).
   - Other horizons at `0 SD`: 1d `+0.1295 pp` (`-0.35` to `+0.56`), 5d `-0.2180 pp` (`-1.18` to `+0.68`), 10d `-0.1339 pp` (`-1.53` to `+1.09`). 2024 alone `-0.8771 pp` vs 2025 alone `+1.9298 pp`.
-- **Verification:** `uv sync --locked --python 3.11`, `uv run --locked python -m engine.build --offline --check` (exit 0), `uv run --locked ruff check .` (clean), `uv run --locked ruff format --check .` (9 files formatted), `uv run --locked pytest -q` (35 passed in 19.26 s), `uv run --locked python ../work/portfolio-integrity-1227/audit.py --core` (`PASS call-tone 0.15 sec`, `unchanged []`).
+- **Verification:** `uv sync --locked --python 3.11`, `uv run --locked python -m engine.build --offline --check` (exit 0), `uv run --locked ruff check .` (clean), `uv run --locked ruff format --check .` (9 files formatted), `uv run --locked pytest -q` (35 passed in 19.26 s), `uv run --locked python verify_analysis.py --core` (`PASS call-tone 0.15 sec`, `unchanged []`).
 - **Refresh commands:** `uv sync --locked --python 3.11`; `uv run --locked python -m engine.build` (online) or `uv run --locked python -m engine.build --offline --check` (offline verification); `uv run --locked pytest -q`; `uv run --locked ruff check .`; `uv run --locked ruff format --check .`.
 - **Limitations:** No ground-truth earnings call sentiment labels; news-to-call domain shift (calls average `+4.00 pts`); alphabetical `A`–`ARE` sample (41 matched issuers); price returns exclude dividends; residual timestamp risk inside `06:00–18:59`; overlapping macro waves and modest power; `Xmm` SPY column labeled `Adj Close` matches price closes. Verify upstream dataset licenses on Hugging Face before redistributing raw files.
 
 ## Service integration
 
 Verified f60c562 with the FastAPI service on 27 December 2026. The 48 Python tests passed, including evidence checks against the installed engine. The service normalizes query inputs and tags each response with an identifier derived from the inputs and the result. CSV and PDF export routes share the same identifier. Run uv run --locked python -m pytest -q to verify the integration.
+
+## Web release
+
+The React and TypeScript application lives in `web/src`. `Experience.tsx` implements the call sentiment view. The dashboard reuses the service parameters in the URL and both downloads. The default response, alternative settings, phone widths, retry behavior and evidence table are exercised in `web/tests`. The release check passed 48 Python tests and 4 browser tests, including all 5 catalog controls. The original brief above records design intent. See [methods](docs/methods.md) for the implemented assumptions.
